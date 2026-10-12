@@ -482,6 +482,15 @@ function initMetaInputs() {
         });
     }
 
+    const formatInput = document.getElementById('input-format');
+    if (formatInput) {
+        formatInput.value = state.meta.appliedPresetName;
+        formatInput.addEventListener('input', (e) => {
+            state.meta.appliedPresetName = e.target.value || 'Özel Uyarlama';
+            updateCardPreview();
+        });
+    }
+
     if (playersInput) {
         playersInput.value = state.meta.players;
         playersInput.addEventListener('input', (e) => {
@@ -634,6 +643,11 @@ window.applyPreset = function(presetKey) {
     state.selectedRules = { ...preset.rules };
     state.meta.appliedPresetName = preset.name;
 
+    const formatInput = document.getElementById('input-format');
+    if (formatInput) {
+        formatInput.value = preset.name;
+    }
+
     // Sihirbaza geç ve render et
     state.currentTab = 'wizard';
     document.getElementById('tab-wizard-btn').classList.add('active');
@@ -654,74 +668,94 @@ function updateCardPreview() {
     const cardContainer = document.getElementById('rule-card-export');
     if (!cardContainer) return;
 
-    const rulesItemsHtml = RULES_CONFIG.map((rule, idx) => {
+    const rulesItemsRowsHtml = RULES_CONFIG.map((rule, idx) => {
         const selectedVal = state.selectedRules[rule.id];
         const selectedOpt = rule.options.find(o => o.value === selectedVal) || rule.options[0];
 
         return `
-            <div class="py-2.5 border-b border-gray-100 last:border-b-0 print:border-gray-200">
-                <div class="flex items-baseline gap-2">
-                    <span class="text-[11px] font-bold text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded print:bg-gray-100 print:text-black">
+            <tr style="border-bottom: 1px solid #F3F4F6;">
+                <td style="width: 36px; min-width: 36px; max-width: 36px; vertical-align: top; padding: 4.5px 6px 4.5px 0; text-align: left;">
+                    <div style="width: 30px; height: 18px; line-height: 18px; text-align: center; font-size: 10px; font-weight: 700; color: #2563EB; background-color: #EFF6FF; border-radius: 4px; box-sizing: border-box; display: block; margin: 0; padding: 0;">
                         §${idx + 1}
-                    </span>
-                    <h5 class="text-xs font-semibold text-gray-900 tracking-tight">${rule.title}</h5>
-                </div>
-                <p class="text-xs text-gray-700 mt-1 pl-6 leading-relaxed font-normal">
-                    ${selectedOpt.cardText}
-                </p>
-            </div>
+                    </div>
+                </td>
+                <td style="vertical-align: top; padding: 4.5px 0 4.5px 0; text-align: left;">
+                    <div style="font-size: 11px; font-weight: 600; color: #111827; line-height: 1.35; margin: 0; padding: 0;">${rule.title}</div>
+                    <div style="font-size: 10px; font-weight: 400; color: #374151; line-height: 1.4; margin-top: 1.5px; padding: 0; word-break: break-word;">
+                        ${selectedOpt.cardText}
+                    </div>
+                </td>
+            </tr>
         `;
     }).join('');
 
     cardContainer.innerHTML = `
-        <!-- Belge Başlığı & Rozet -->
-        <div class="border-b border-gray-200 pb-4 mb-4">
-            <div class="flex items-center justify-between gap-2 mb-1">
-                <div class="flex items-center gap-2">
-                    <div class="w-6 h-6 rounded-lg bg-black text-white flex items-center justify-center font-bold text-xs tracking-tighter">
-                        101
-                    </div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-gray-400">Resmi Masa Belgesi</span>
-                </div>
-                <span class="text-[11px] font-medium text-gray-500 bg-gray-100 px-2 py-0.5 rounded-full print-rule-badge">
-                    ${escapeHtml(state.meta.appliedPresetName)}
-                </span>
-            </div>
-            
-            <h2 class="text-lg font-bold text-gray-900 tracking-tight mt-1">
-                ${escapeHtml(state.meta.tableName)} - Masa Anayasası
-            </h2>
-
-            <!-- Masa Künyesi -->
-            <div class="grid grid-cols-2 gap-2 mt-3 pt-2.5 border-t border-gray-100 text-[11px] text-gray-600">
-                <div>
-                    <span class="text-gray-400">Tarih:</span>
-                    <span class="font-medium text-gray-800 ml-1">${escapeHtml(state.meta.date)}</span>
-                </div>
-                <div>
-                    <span class="text-gray-400">Masa / Oyuncular:</span>
-                    <span class="font-medium text-gray-800 ml-1">${escapeHtml(state.meta.players)}</span>
-                </div>
-            </div>
+        <!-- Belge Başlığı & Rozet (Sabit Tablo) -->
+        <table style="width: 100%; border-collapse: collapse; margin-bottom: 4px; table-layout: fixed;">
+            <tr>
+                <td style="width: 26px; vertical-align: middle; padding: 0;">
+                    <div style="width: 24px; height: 24px; line-height: 24px; background-color: #000000; color: #ffffff; border-radius: 5px; text-align: center; font-weight: 700; font-size: 11px; margin: 0; padding: 0; box-sizing: border-box;">101</div>
+                </td>
+                <td style="vertical-align: middle; padding-left: 6px; text-align: left;">
+                    <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #9CA3AF; display: inline-block;">Resmi Masa Belgesi</span>
+                </td>
+                <td style="vertical-align: middle; text-align: right; width: 140px;">
+                    <span class="print-rule-badge" style="display: inline-block; font-size: 11px; font-weight: 500; color: #6B7280; background-color: #F3F4F6; padding: 2px 10px; border-radius: 9999px;">
+                        ${escapeHtml(state.meta.appliedPresetName)}
+                    </span>
+                </td>
+            </tr>
+        </table>
+        
+        <div style="font-size: 15px; font-weight: 700; color: #111827; margin-top: 4px; margin-bottom: 6px; text-align: left;">
+            ${escapeHtml(state.meta.tableName)} - Masa Anayasası
         </div>
 
-        <!-- Kurallar Listesi -->
-        <div class="space-y-0.5">
-            ${rulesItemsHtml}
-        </div>
+        <!-- Masa Künyesi (Sabit Tablo) -->
+        <table style="width: 100%; border-collapse: collapse; border-top: 1px solid #F3F4F6; border-bottom: 1px solid #E5E7EB; margin-bottom: 6px; table-layout: fixed;">
+            <tr>
+                <td style="width: 50%; padding: 5px 0; font-size: 11px; color: #4B5563; vertical-align: middle; text-align: left;">
+                    <span style="color: #9CA3AF;">Tarih:</span>
+                    <strong style="color: #1F2937; margin-left: 4px; font-weight: 600;">${escapeHtml(state.meta.date)}</strong>
+                </td>
+                <td style="width: 50%; padding: 5px 0; font-size: 11px; color: #4B5563; vertical-align: middle; text-align: left;">
+                    <span style="color: #9CA3AF;">Masa / Oyuncular:</span>
+                    <strong style="color: #1F2937; margin-left: 4px; font-weight: 600;">${escapeHtml(state.meta.players)}</strong>
+                </td>
+            </tr>
+        </table>
 
-        <!-- İtirazsız Kabul & İmzalar Bölümü -->
-        <div class="mt-6 pt-4 border-t-2 border-dashed border-gray-200 print:border-gray-300">
-            <div class="bg-gray-50 rounded-xl p-3 border border-gray-200 text-center print:bg-transparent">
-                <p class="text-[10px] text-gray-500 font-medium leading-relaxed">
+        <!-- Kurallar Listesi (Tek ve Kesintisiz Sabit Tablo) -->
+        <table class="rules-main-table" style="width: 100%; border-collapse: collapse; table-layout: fixed; margin: 0; padding: 0; box-sizing: border-box;">
+            ${rulesItemsRowsHtml}
+        </table>
+
+        <!-- İtirazsız Kabul & İmzalar Bölümü (Standart Tablo) -->
+        <div style="width: 100%; margin-top: 10px; padding-top: 8px; border-top: 2px dashed #D1D5DB; box-sizing: border-box;">
+            <div style="background-color: #F9FAFB; border: 1px solid #E5E7EB; border-radius: 8px; padding: 8px 10px; text-align: center; box-sizing: border-box;">
+                <div style="font-size: 9.5px; color: #4B5563; font-weight: 500; line-height: 1.4; margin-bottom: 8px;">
                     ⚖️ <strong>Tarafların Mutabakatı:</strong> Bu masada oturan 4 oyuncu, oyun başlamadan önce yukarıda listelenen tüm maddeleri eksiksiz okumuş ve itirazsız kabul etmiştir. Oyun esnasında kural tartışması yapılamaz; bu belge tek ve nihai karar merciidir.
-                </p>
-                <div class="grid grid-cols-4 gap-2 mt-3 pt-2 border-t border-gray-200 text-[9px] text-gray-400 font-medium">
-                    <div class="border-b border-gray-300 pb-1">1. Oyuncu İmzası</div>
-                    <div class="border-b border-gray-300 pb-1">2. Oyuncu İmzası</div>
-                    <div class="border-b border-gray-300 pb-1">3. Oyuncu İmzası</div>
-                    <div class="border-b border-gray-300 pb-1">4. Oyuncu İmzası</div>
                 </div>
+                <table style="width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 4px;">
+                    <tr>
+                        <td style="width: 25%; text-align: center; padding: 0 4px; vertical-align: bottom;">
+                            <div style="border-bottom: 1px solid #9CA3AF; height: 16px;"></div>
+                            <div style="font-size: 8.5px; color: #6B7280; margin-top: 4px;">1. Oyuncu İmzası</div>
+                        </td>
+                        <td style="width: 25%; text-align: center; padding: 0 4px; vertical-align: bottom;">
+                            <div style="border-bottom: 1px solid #9CA3AF; height: 16px;"></div>
+                            <div style="font-size: 8.5px; color: #6B7280; margin-top: 4px;">2. Oyuncu İmzası</div>
+                        </td>
+                        <td style="width: 25%; text-align: center; padding: 0 4px; vertical-align: bottom;">
+                            <div style="border-bottom: 1px solid #9CA3AF; height: 16px;"></div>
+                            <div style="font-size: 8.5px; color: #6B7280; margin-top: 4px;">3. Oyuncu İmzası</div>
+                        </td>
+                        <td style="width: 25%; text-align: center; padding: 0 4px; vertical-align: bottom;">
+                            <div style="border-bottom: 1px solid #9CA3AF; height: 16px;"></div>
+                            <div style="font-size: 8.5px; color: #6B7280; margin-top: 4px;">4. Oyuncu İmzası</div>
+                        </td>
+                    </tr>
+                </table>
             </div>
         </div>
     `;
@@ -748,83 +782,82 @@ function initActionButtons() {
 const A4 = { w: 210, h: 297, margin: 8 };
 const MM_TO_PX = 96 / 25.4;
 const PRINTABLE_W_PX = Math.floor((A4.w - A4.margin * 2) * MM_TO_PX); // ~733px
-const PRINTABLE_H_PX = Math.floor((A4.h - A4.margin * 2) * MM_TO_PX); // ~1062px
-
 async function handleDownloadPdf() {
-    const source = document.getElementById('rule-card-export');
-    if (!source) return;
+    const card = document.getElementById('rule-card-export');
+    if (!card) return;
 
-    const jsPDFCtor = window.jspdf && window.jspdf.jsPDF;
-    if (typeof window.html2canvas === 'undefined' || !jsPDFCtor) {
-        alert('PDF oluşturucu kütüphane yükleniyor, lütfen birkaç saniye sonra tekrar deneyin.');
+    if (typeof html2pdf === 'undefined') {
+        showToast('PDF motoru yüklenemedi, yazdırma penceresi açılıyor...');
+        handlePrint();
         return;
     }
 
-    showToast('PDF hazırlanıyor, lütfen bekleyin...');
+    const btn = document.getElementById('btn-download-pdf');
+    const originalText = btn ? btn.innerHTML : '';
+    if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = `
+            <svg class="animate-spin w-4 h-4 mr-2" viewBox="0 0 24 24" fill="none">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+            </svg>
+            PDF Oluşturuluyor...
+        `;
+    }
 
-    const cleanName = state.meta.tableName
-        .replace(/[^a-zA-Z0-9ğüşıöçĞÜŞİÖÇ\s_-]/g, '')
-        .trim()
-        .replace(/\s+/g, '_') || 'Masa_Kurallari';
+    showToast('PDF oluşturuluyor, lütfen bekleyin...');
 
-    // Kartı ekran dışında, A4 yazdırılabilir genişliğinde ve kompakt modda kopyala.
-    // Dar ekran sütunu yerine geniş render edilmesi kartın boyunu ciddi şekilde kısaltır.
-    const wrapper = document.createElement('div');
-    wrapper.style.cssText = `position:fixed;left:-10000px;top:0;width:${PRINTABLE_W_PX}px;background:#ffffff;`;
-    const clone = source.cloneNode(true);
-    clone.removeAttribute('id');
-    clone.classList.add('compact-export', 'force-light');
-    clone.style.boxShadow = 'none';
-    wrapper.appendChild(clone);
-    document.body.appendChild(wrapper);
+    // Geçici olarak kompakt yazdırma stilini uygula
+    card.classList.add('compact-export', 'force-light');
+
+    const fileName = `${(state.meta.tableName || 'Dogru-101-Masa-Anayasasi').replace(/[^a-zA-Z0-9_-]/g, '_')}.pdf`;
+
+    const opt = {
+        margin: [10, 10, 10, 10], // 10mm margins
+        filename: fileName,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: {
+            scale: 2,
+            useCORS: true,
+            logging: false,
+            letterRendering: true,
+            backgroundColor: '#FFFFFF',
+            scrollX: 0,
+            scrollY: 0
+        },
+        jsPDF: {
+            unit: 'mm',
+            format: 'a4',
+            orientation: 'portrait'
+        },
+        pagebreak: { mode: 'avoid-all' }
+    };
 
     try {
-        const canvas = await window.html2canvas(clone, {
-            scale: 2,
-            backgroundColor: '#ffffff',
-            useCORS: true,
-            logging: false
-        });
-
-        const pdf = new jsPDFCtor({ unit: 'mm', format: 'a4', orientation: 'portrait' });
-        const maxW = A4.w - A4.margin * 2;
-        const maxH = A4.h - A4.margin * 2;
-        const ratio = canvas.width / canvas.height;
-
-        // Genişliğe sığdır; boy taşarsa boya göre küçült → her zaman tek sayfa
-        let w = maxW;
-        let h = w / ratio;
-        if (h > maxH) {
-            h = maxH;
-            w = h * ratio;
-        }
-        const x = (A4.w - w) / 2;
-        const y = A4.margin;
-
-        pdf.addImage(canvas.toDataURL('image/jpeg', 0.95), 'JPEG', x, y, w, h);
-        pdf.save(`101_Masa_Kural_Karti_${cleanName}.pdf`);
+        await html2pdf().set(opt).from(card).save();
         showToast('PDF başarıyla indirildi!');
     } catch (err) {
-        console.error('PDF Hatası:', err);
-        showToast('PDF indirilemedi. Yazdır seçeneğinden PDF olarak kaydedebilirsiniz.');
+        console.error('PDF indirme hatası:', err);
+        showToast('Doğrudan indirme başarısız oldu, yazdırma ekranı açılıyor...');
+        setTimeout(() => {
+            window.print();
+        }, 300);
     } finally {
-        wrapper.remove();
+        card.classList.remove('compact-export', 'force-light');
+        if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = originalText;
+        }
     }
 }
 
-// Yazdırma (ve tarayıcının "PDF olarak kaydet" seçeneği) için kartı tek A4 sayfaya sığdır
+// Yazdırma için kartı tek A4 sayfaya sığdır
 function fitCardForPrint() {
     const card = document.getElementById('rule-card-export');
     if (!card) return;
-    card.style.removeProperty('zoom');
     card.classList.add('compact-export', 'force-light');
-    card.style.setProperty('width', `${PRINTABLE_W_PX}px`, 'important');
-
-    const height = card.scrollHeight + 4; // kenarlık payı
-    const scale = Math.min(1, (PRINTABLE_H_PX * 0.97) / height);
-    if (scale < 1) {
-        card.style.setProperty('zoom', String(scale), 'important');
-    }
+    card.style.setProperty('width', '100%', 'important');
+    card.style.setProperty('box-sizing', 'border-box', 'important');
 }
 
 function resetCardAfterPrint() {
@@ -832,7 +865,7 @@ function resetCardAfterPrint() {
     if (!card) return;
     card.classList.remove('compact-export', 'force-light');
     card.style.removeProperty('width');
-    card.style.removeProperty('zoom');
+    card.style.removeProperty('box-sizing');
 }
 
 window.addEventListener('beforeprint', fitCardForPrint);
@@ -840,7 +873,9 @@ window.addEventListener('afterprint', resetCardAfterPrint);
 
 function handlePrint() {
     fitCardForPrint();
-    window.print();
+    setTimeout(() => {
+        window.print();
+    }, 50);
 }
 
 

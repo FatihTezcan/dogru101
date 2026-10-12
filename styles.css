@@ -172,8 +172,11 @@ html.dark .card-scroll::-webkit-scrollbar-thumb {
         background-color: #FFFFFF !important;
         margin: 0 !important;
         padding: 0 !important;
-        color: #000000 !important;
+        width: 100% !important;
+        max-width: 100% !important;
         min-height: 0 !important;
+        color: #000000 !important;
+        box-sizing: border-box !important;
         display: block !important;
     }
 
@@ -185,32 +188,41 @@ html.dark .card-scroll::-webkit-scrollbar-thumb {
         padding: 0 !important;
     }
 
+    #app-container > .grid {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        grid-template-columns: none !important;
+    }
+
     #preview-section {
         display: block !important;
         width: 100% !important;
+        max-width: 100% !important;
         position: static !important;
         margin: 0 !important;
         padding: 0 !important;
-    }
-
-    #app-container > .grid {
-        display: block !important;
+        grid-column: span 12 / span 12 !important;
     }
 
     #rule-card-export {
         border: 1.5px solid #111827 !important;
         box-shadow: none !important;
+        width: 100% !important;
         max-width: 100% !important;
-        page-break-inside: avoid;
-        break-inside: avoid;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
         margin: 0 auto !important;
         border-radius: 0 !important;
+        box-sizing: border-box !important;
     }
 
     /* Yazdırmada arka plan renklerini koru */
     * {
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
+        box-sizing: border-box !important;
     }
 
     .print-rule-badge {
@@ -219,8 +231,8 @@ html.dark .card-scroll::-webkit-scrollbar-thumb {
 }
 
 @page {
-    size: A4 portrait;
-    margin: 8mm;
+    size: A4;
+    margin: 10mm;
 }
 
 /* ==========================================================================
@@ -228,54 +240,87 @@ html.dark .card-scroll::-webkit-scrollbar-thumb {
    Kartı tek A4 sayfaya sığdırmak için boşlukları ve yazı boyutlarını küçültür.
    ========================================================================== */
 .compact-export {
-    padding: 14px 18px !important;
+    padding: 20px 24px !important;
     border-radius: 0 !important;
+    box-sizing: border-box !important;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    letter-spacing: -0.01em !important;
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+}
+
+.compact-export * {
+    box-sizing: border-box !important;
 }
 
 .compact-export h2 {
-    font-size: 14px !important;
-    line-height: 1.2 !important;
+    font-size: 15px !important;
+    line-height: 1.3 !important;
+    font-weight: 700 !important;
+}
+
+.compact-export .rules-main-table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    table-layout: fixed !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.compact-export .rules-main-table td {
+    word-break: break-word !important;
+    box-sizing: border-box !important;
+}
+
+.compact-export table {
+    border-collapse: collapse !important;
 }
 
 .compact-export h5 {
-    font-size: 10.5px !important;
-    line-height: 1.25 !important;
-}
-
-.compact-export p {
-    font-size: 9.75px !important;
+    font-size: 11px !important;
     line-height: 1.35 !important;
-    margin-top: 1.5px !important;
+    font-weight: 600 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #111827 !important;
 }
 
+.compact-export p,
+.compact-export .rule-text {
+    font-size: 10px !important;
+    line-height: 1.4 !important;
+    margin-top: 2px !important;
+    margin-bottom: 0 !important;
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+    text-align: left !important;
+    color: #374151 !important;
+}
+
+.compact-export .py-2,
 .compact-export .py-2\.5 {
-    padding-top: 3.5px !important;
-    padding-bottom: 3.5px !important;
+    padding-top: 4.5px !important;
+    padding-bottom: 4.5px !important;
 }
 
+.compact-export .pb-3,
 .compact-export .pb-4 {
-    padding-bottom: 6px !important;
+    padding-bottom: 8px !important;
 }
 
+.compact-export .mb-3,
 .compact-export .mb-4 {
-    margin-bottom: 4px !important;
+    margin-bottom: 6px !important;
 }
 
+.compact-export .mt-4,
 .compact-export .mt-6 {
-    margin-top: 8px !important;
+    margin-top: 10px !important;
 }
 
+.compact-export .pt-3,
 .compact-export .pt-4 {
-    padding-top: 6px !important;
-}
-
-.compact-export .mt-3 {
-    margin-top: 4px !important;
-}
-
-/* İmza alanı: imza atılabilmesi için yükseklik bırak */
-.compact-export .grid-cols-4 > div {
-    padding-top: 18px !important;
+    padding-top: 8px !important;
 }
 
 /* ==========================================================================
@@ -383,16 +428,30 @@ html.dark .tab-btn:not(.active) { color: #8E8E8E; }
 html.dark .tab-btn:not(.active):hover { color: #D4D4D4; }
 
 /* --- Sihirbaz seçenek kartları --- */
+html.dark .rule-option-card {
+    background-color: #242424 !important;
+    border-color: #333333 !important;
+}
+html.dark .rule-option-card .text-gray-900 {
+    color: #EDEDED !important;
+}
+html.dark .rule-option-card .text-gray-500 {
+    color: #9CA3AF !important;
+}
 html.dark #wizard-questions-list .rule-option-card:hover {
     border-color: #3B82F6 !important;
 }
 html.dark .rule-option-card.selected {
-    background-color: rgba(59, 130, 246, 0.10) !important;
+    background-color: rgba(59, 130, 246, 0.15) !important;
     border-color: #3B82F6 !important;
     box-shadow: 0 0 0 1.5px #3B82F6;
 }
+html.dark .rule-option-card.selected .text-blue-900 {
+    color: #93C5FD !important;
+}
 html.dark .rule-option-card .radio-circle {
     border-color: #555555;
+    background-color: transparent;
 }
 html.dark .rule-option-card.selected .radio-circle {
     border-color: #3B82F6;
@@ -404,6 +463,72 @@ html.dark .shadow-sm:not(.force-light *),
 html.dark .shadow-md:not(.force-light *),
 html.dark .hover\:shadow-md:not(.force-light *):hover {
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* --- Masa Kural Kartı (Önizleme) Karanlık Mod Uyumu --- */
+html.dark #rule-card-export:not(.force-light) {
+    background-color: #1A1A1A !important;
+    border-color: #2E2E2E !important;
+    color: #EDEDED !important;
+}
+
+html.dark #rule-card-export:not(.force-light) div[style*="color: #111827"] {
+    color: #F3F4F6 !important;
+}
+
+html.dark #rule-card-export:not(.force-light) div[style*="color: #374151"] {
+    color: #D1D5DB !important;
+}
+
+html.dark #rule-card-export:not(.force-light) strong[style*="color: #1F2937"] {
+    color: #F3F4F6 !important;
+}
+
+html.dark #rule-card-export:not(.force-light) span[style*="color: #9CA3AF"] {
+    color: #9CA3AF !important;
+}
+
+html.dark #rule-card-export:not(.force-light) td[style*="color: #4B5563"] {
+    color: #9CA3AF !important;
+}
+
+html.dark #rule-card-export:not(.force-light) table,
+html.dark #rule-card-export:not(.force-light) tr {
+    border-color: #2A2A2A !important;
+}
+
+html.dark #rule-card-export:not(.force-light) .rules-main-table tr {
+    border-bottom-color: #262626 !important;
+}
+
+html.dark #rule-card-export:not(.force-light) .print-rule-badge {
+    background-color: #2A2A2A !important;
+    color: #D1D5DB !important;
+    border: 1px solid #383838 !important;
+}
+
+html.dark #rule-card-export:not(.force-light) div[style*="background-color: #EFF6FF"] {
+    background-color: rgba(37, 99, 235, 0.2) !important;
+    color: #93C5FD !important;
+    border: 1px solid rgba(59, 130, 246, 0.3) !important;
+}
+
+/* İtirazsız kabul ve imzalar kutusu */
+html.dark #rule-card-export:not(.force-light) div[style*="background-color: #F9FAFB"] {
+    background-color: #222222 !important;
+    border-color: #2F2F2F !important;
+}
+
+html.dark #rule-card-export:not(.force-light) div[style*="color: #4B5563"] {
+    color: #D1D5DB !important;
+}
+
+html.dark #rule-card-export:not(.force-light) div[style*="border-bottom: 1px solid #9CA3AF"] {
+    border-bottom-color: #4B5563 !important;
+}
+
+html.dark #rule-card-export:not(.force-light) div[style*="color: #6B7280"] {
+    color: #9CA3AF !important;
 }
 
 /* --- Kaydırma çubuğu --- */

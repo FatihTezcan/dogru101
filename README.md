@@ -27,35 +27,6 @@ Masa kurulmadan önce kuralları belirleyin, canlı **Masa Anayasası** belgeniz
 
 ---
 
-## ⚖️ Sihirbazda Yer Alan Kural Maddeleri
-
-1. **İlk Tur Yerden Taş Alma:** *(Yasak / Koşullu / Serbest)*
-2. **Yerden Taş Alarak Açma (34 Kuralı):** *(Elde 34 Şart / Taşla Beraber 34)*
-3. **Çifte Gidenlerin Normal Açması:** *(Dönemez / Serbest / +101 Ceza ile)*
-4. **Çifte Gidenlerin İşleme Yapması:** *(İşleyemez / Serbest)*
-5. **Taş Çekmeden Taş Atma Cezası:** *(+101 Ceza / Cezasız Geri Al)*
-6. **Okey ile Bitme Kuralı:** *(Serbest x2 / Ekstra Ağır x4 / Yasak)*
-7. **Okeyin Yere Yanlışlıkla Atılması:** *(Çöpe Gider +101 / Geri Alınır / Sıradaki Alabilir +101)*
-8. **Eşli Oyunlarda Katlama:** *(Eş Katlama Var / Bireysel)*
-9. **İşlek Taş Atma Cezası:** *(+101 / +200 / Cezasız)*
-10. **Hiç Açmadan Bitme Cezaları:** *(Standart 202-404 / Ağır Ceza / Düz 101)*
-11. **Yanlış Taş Açma Cezası:** *(+101 / +202 / Cezasız)*
-12. **Yandan Alınan Taşla Açma Cezası:** *(Dinamik Katlı / Sabit Ceza / Sadece Çifte / Şahsi Ceza Yok)*
-
----
-
-## 🚀 Hızlı Başlangıç
-
-Uygulama tamamen sunucusuz (serverless / client-side) mimaridedir. Herhangi bir kurulum gerektirmez.
-
-1. Projeyi klonlayın veya indirin:
-   ```bash
-   git clone https://github.com/KULLANICI_ADINIZ/dogru-101.git
-   ```
-2. `index.html` dosyasını herhangi bir modern tarayıcıda çift tıklayarak açın.
-
----
-
 ## 🛠️ Kullanılan Teknolojiler
 
 - **HTML5 & Semantic Markup**

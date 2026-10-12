@@ -674,14 +674,14 @@ function updateCardPreview() {
 
         return `
             <tr style="border-bottom: 1px solid #F3F4F6;">
-                <td style="width: 36px; min-width: 36px; max-width: 36px; vertical-align: top; padding: 4.5px 6px 4.5px 0; text-align: left;">
-                    <div style="width: 30px; height: 18px; line-height: 18px; text-align: center; font-size: 10px; font-weight: 700; color: #2563EB; background-color: #EFF6FF; border-radius: 4px; box-sizing: border-box; display: block; margin: 0; padding: 0;">
+                <td style="width: 34px; min-width: 34px; max-width: 34px; vertical-align: top; padding: 3.5px 5px 3.5px 0; text-align: left;">
+                    <div style="width: 28px; height: 17px; line-height: 17px; text-align: center; font-size: 9.5px; font-weight: 700; color: #2563EB; background-color: #EFF6FF; border-radius: 4px; box-sizing: border-box; display: block; margin: 0; padding: 0;">
                         §${idx + 1}
                     </div>
                 </td>
-                <td style="vertical-align: top; padding: 4.5px 0 4.5px 0; text-align: left;">
-                    <div style="font-size: 11px; font-weight: 600; color: #111827; line-height: 1.35; margin: 0; padding: 0;">${rule.title}</div>
-                    <div style="font-size: 10px; font-weight: 400; color: #374151; line-height: 1.4; margin-top: 1.5px; padding: 0; word-break: break-word;">
+                <td style="vertical-align: top; padding: 3.5px 0 3.5px 0; text-align: left;">
+                    <div style="font-size: 10.5px; font-weight: 600; color: #111827; line-height: 1.3; margin: 0; padding: 0;">${rule.title}</div>
+                    <div style="font-size: 9.5px; font-weight: 400; color: #374151; line-height: 1.35; margin-top: 1px; padding: 0; word-break: break-word;">
                         ${selectedOpt.cardText}
                     </div>
                 </td>
@@ -691,34 +691,34 @@ function updateCardPreview() {
 
     cardContainer.innerHTML = `
         <!-- Belge Başlığı & Rozet (Sabit Tablo) -->
-        <table style="width: 100%; border-collapse: collapse; margin-bottom: 4px; table-layout: fixed;">
+        <table style="width: 100%; border-collapse: collapse; margin-bottom: 3px; table-layout: fixed;">
             <tr>
-                <td style="width: 26px; vertical-align: middle; padding: 0;">
-                    <div style="width: 24px; height: 24px; line-height: 24px; background-color: #000000; color: #ffffff; border-radius: 5px; text-align: center; font-weight: 700; font-size: 11px; margin: 0; padding: 0; box-sizing: border-box;">101</div>
+                <td style="width: 24px; vertical-align: middle; padding: 0;">
+                    <div style="width: 22px; height: 22px; line-height: 22px; background-color: #000000; color: #ffffff; border-radius: 5px; text-align: center; font-weight: 700; font-size: 10.5px; margin: 0; padding: 0; box-sizing: border-box;">101</div>
                 </td>
                 <td style="vertical-align: middle; padding-left: 6px; text-align: left;">
-                    <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #9CA3AF; display: inline-block;">Resmi Masa Belgesi</span>
+                    <span style="font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #9CA3AF; display: inline-block;">Resmi Masa Belgesi</span>
                 </td>
                 <td style="vertical-align: middle; text-align: right; width: 140px;">
-                    <span class="print-rule-badge" style="display: inline-block; font-size: 11px; font-weight: 500; color: #6B7280; background-color: #F3F4F6; padding: 2px 10px; border-radius: 9999px;">
+                    <span class="print-rule-badge" style="display: inline-block; font-size: 10px; font-weight: 500; color: #6B7280; background-color: #F3F4F6; padding: 2px 8px; border-radius: 9999px;">
                         ${escapeHtml(state.meta.appliedPresetName)}
                     </span>
                 </td>
             </tr>
         </table>
         
-        <div style="font-size: 15px; font-weight: 700; color: #111827; margin-top: 4px; margin-bottom: 6px; text-align: left;">
+        <div style="font-size: 14px; font-weight: 700; color: #111827; margin-top: 2px; margin-bottom: 4px; text-align: left;">
             ${escapeHtml(state.meta.tableName)} - Masa Anayasası
         </div>
 
         <!-- Masa Künyesi (Sabit Tablo) -->
-        <table style="width: 100%; border-collapse: collapse; border-top: 1px solid #F3F4F6; border-bottom: 1px solid #E5E7EB; margin-bottom: 6px; table-layout: fixed;">
+        <table style="width: 100%; border-collapse: collapse; border-top: 1px solid #F3F4F6; border-bottom: 1px solid #E5E7EB; margin-bottom: 4px; table-layout: fixed;">
             <tr>
-                <td style="width: 50%; padding: 5px 0; font-size: 11px; color: #4B5563; vertical-align: middle; text-align: left;">
+                <td style="width: 50%; padding: 4px 0; font-size: 10px; color: #4B5563; vertical-align: middle; text-align: left;">
                     <span style="color: #9CA3AF;">Tarih:</span>
                     <strong style="color: #1F2937; margin-left: 4px; font-weight: 600;">${escapeHtml(state.meta.date)}</strong>
                 </td>
-                <td style="width: 50%; padding: 5px 0; font-size: 11px; color: #4B5563; vertical-align: middle; text-align: left;">
+                <td style="width: 50%; padding: 4px 0; font-size: 10px; color: #4B5563; vertical-align: middle; text-align: left;">
                     <span style="color: #9CA3AF;">Masa / Oyuncular:</span>
                     <strong style="color: #1F2937; margin-left: 4px; font-weight: 600;">${escapeHtml(state.meta.players)}</strong>
                 </td>
@@ -731,28 +731,28 @@ function updateCardPreview() {
         </table>
 
         <!-- İtirazsız Kabul & İmzalar Bölümü (Standart Tablo) -->
-        <div style="width: 100%; margin-top: 10px; padding-top: 8px; border-top: 2px dashed #D1D5DB; box-sizing: border-box;">
-            <div style="background-color: #F9FAFB; border: 1px solid #E5E7EB; border-radius: 8px; padding: 8px 10px; text-align: center; box-sizing: border-box;">
-                <div style="font-size: 9.5px; color: #4B5563; font-weight: 500; line-height: 1.4; margin-bottom: 8px;">
+        <div style="width: 100%; margin-top: 8px; padding-top: 6px; border-top: 1.5px dashed #D1D5DB; box-sizing: border-box;">
+            <div style="background-color: #F9FAFB; border: 1px solid #E5E7EB; border-radius: 8px; padding: 6px 8px; text-align: center; box-sizing: border-box;">
+                <div style="font-size: 9px; color: #4B5563; font-weight: 500; line-height: 1.35; margin-bottom: 6px;">
                     ⚖️ <strong>Tarafların Mutabakatı:</strong> Bu masada oturan 4 oyuncu, oyun başlamadan önce yukarıda listelenen tüm maddeleri eksiksiz okumuş ve itirazsız kabul etmiştir. Oyun esnasında kural tartışması yapılamaz; bu belge tek ve nihai karar merciidir.
                 </div>
-                <table style="width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 4px;">
+                <table style="width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 2px;">
                     <tr>
-                        <td style="width: 25%; text-align: center; padding: 0 4px; vertical-align: bottom;">
-                            <div style="border-bottom: 1px solid #9CA3AF; height: 16px;"></div>
-                            <div style="font-size: 8.5px; color: #6B7280; margin-top: 4px;">1. Oyuncu İmzası</div>
+                        <td style="width: 25%; text-align: center; padding: 0 3px; vertical-align: bottom;">
+                            <div style="border-bottom: 1px solid #9CA3AF; height: 14px;"></div>
+                            <div style="font-size: 8px; color: #6B7280; margin-top: 3px;">1. Oyuncu İmzası</div>
                         </td>
-                        <td style="width: 25%; text-align: center; padding: 0 4px; vertical-align: bottom;">
-                            <div style="border-bottom: 1px solid #9CA3AF; height: 16px;"></div>
-                            <div style="font-size: 8.5px; color: #6B7280; margin-top: 4px;">2. Oyuncu İmzası</div>
+                        <td style="width: 25%; text-align: center; padding: 0 3px; vertical-align: bottom;">
+                            <div style="border-bottom: 1px solid #9CA3AF; height: 14px;"></div>
+                            <div style="font-size: 8px; color: #6B7280; margin-top: 3px;">2. Oyuncu İmzası</div>
                         </td>
-                        <td style="width: 25%; text-align: center; padding: 0 4px; vertical-align: bottom;">
-                            <div style="border-bottom: 1px solid #9CA3AF; height: 16px;"></div>
-                            <div style="font-size: 8.5px; color: #6B7280; margin-top: 4px;">3. Oyuncu İmzası</div>
+                        <td style="width: 25%; text-align: center; padding: 0 3px; vertical-align: bottom;">
+                            <div style="border-bottom: 1px solid #9CA3AF; height: 14px;"></div>
+                            <div style="font-size: 8px; color: #6B7280; margin-top: 3px;">3. Oyuncu İmzası</div>
                         </td>
-                        <td style="width: 25%; text-align: center; padding: 0 4px; vertical-align: bottom;">
-                            <div style="border-bottom: 1px solid #9CA3AF; height: 16px;"></div>
-                            <div style="font-size: 8.5px; color: #6B7280; margin-top: 4px;">4. Oyuncu İmzası</div>
+                        <td style="width: 25%; text-align: center; padding: 0 3px; vertical-align: bottom;">
+                            <div style="border-bottom: 1px solid #9CA3AF; height: 14px;"></div>
+                            <div style="font-size: 8px; color: #6B7280; margin-top: 3px;">4. Oyuncu İmzası</div>
                         </td>
                     </tr>
                 </table>

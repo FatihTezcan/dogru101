@@ -168,16 +168,20 @@ html.dark .card-scroll::-webkit-scrollbar-thumb {
         display: none !important;
     }
 
-    body {
+    html, body {
         background-color: #FFFFFF !important;
         margin: 0 !important;
         padding: 0 !important;
         width: 100% !important;
         max-width: 100% !important;
         min-height: 0 !important;
+        height: auto !important;
         color: #000000 !important;
         box-sizing: border-box !important;
         display: block !important;
+        overflow: hidden !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
     }
 
     #app-container {
@@ -186,6 +190,7 @@ html.dark .card-scroll::-webkit-scrollbar-thumb {
         max-width: 100% !important;
         margin: 0 !important;
         padding: 0 !important;
+        overflow: visible !important;
     }
 
     #app-container > .grid {
@@ -204,6 +209,7 @@ html.dark .card-scroll::-webkit-scrollbar-thumb {
         margin: 0 !important;
         padding: 0 !important;
         grid-column: span 12 / span 12 !important;
+        top: auto !important;
     }
 
     #rule-card-export {
@@ -213,9 +219,14 @@ html.dark .card-scroll::-webkit-scrollbar-thumb {
         max-width: 100% !important;
         page-break-inside: avoid !important;
         break-inside: avoid !important;
-        margin: 0 auto !important;
+        page-break-after: avoid !important;
+        break-after: avoid !important;
+        margin: 0 !important;
         border-radius: 0 !important;
         box-sizing: border-box !important;
+        overflow: visible !important;
+        max-height: none !important;
+        padding: 10px 14px !important;
     }
 
     /* Yazdırmada arka plan renklerini koru */
@@ -231,8 +242,8 @@ html.dark .card-scroll::-webkit-scrollbar-thumb {
 }
 
 @page {
-    size: A4;
-    margin: 10mm;
+    size: A4 portrait;
+    margin: 6mm 8mm;
 }
 
 /* ==========================================================================
@@ -240,7 +251,7 @@ html.dark .card-scroll::-webkit-scrollbar-thumb {
    Kartı tek A4 sayfaya sığdırmak için boşlukları ve yazı boyutlarını küçültür.
    ========================================================================== */
 .compact-export {
-    padding: 20px 24px !important;
+    padding: 14px 18px !important;
     border-radius: 0 !important;
     box-sizing: border-box !important;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;

@@ -1,0 +1,417 @@
+/* ==========================================================================
+   Doğru 101 - Apple & Notion Minimalist Tasarım Stilleri
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --bg-page: #F8F9FA;
+    --bg-card: #FFFFFF;
+    --border-subtle: #E5E7EB;
+    --text-primary: #111827;
+    --text-secondary: #4B5563;
+    --text-muted: #9CA3AF;
+    --accent: #2563EB;
+    --accent-light: #EFF6FF;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Özel Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: #D1D5DB;
+    border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #9CA3AF;
+}
+
+/* Radio Kart Seçim Animasyonu & Stili */
+.rule-option-card {
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rule-option-card:hover {
+    border-color: #93C5FD;
+    transform: translateY(-1px);
+}
+
+.rule-option-card.selected {
+    border-color: #2563EB;
+    background-color: #F8FAFC;
+    box-shadow: 0 0 0 1.5px #2563EB;
+}
+
+.rule-option-card.selected .radio-circle {
+    border-color: #2563EB;
+    background-color: #2563EB;
+}
+
+.rule-option-card.selected .radio-dot {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.radio-dot {
+    transition: all 0.15s ease-in-out;
+    transform: scale(0);
+    opacity: 0;
+}
+
+/* Notion tarzı çağrı kutuları (Callout) */
+.notion-callout {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+}
+
+/* Sekme Butonları */
+.tab-btn {
+    transition: all 0.15s ease;
+}
+.tab-btn.active {
+    background-color: #FFFFFF;
+    color: #111827;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+.tab-btn:not(.active) {
+    color: #6B7280;
+}
+.tab-btn:not(.active):hover {
+    color: #374151;
+}
+
+/* Masa Kural Kartı Özel Tasarım */
+#rule-card-export {
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Masa Belgesi özel kaydırma alanı (sadece ekranda) */
+.card-scroll {
+    max-height: calc(100vh - 15rem);
+    min-height: 320px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #CBD5E1 transparent;
+}
+.card-scroll::-webkit-scrollbar {
+    width: 8px;
+}
+.card-scroll::-webkit-scrollbar-track {
+    background: transparent;
+    margin: 12px 0;
+}
+.card-scroll::-webkit-scrollbar-thumb {
+    background: #CBD5E1;
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+.card-scroll::-webkit-scrollbar-thumb:hover {
+    background: #94A3B8;
+    background-clip: padding-box;
+    border: 2px solid transparent;
+}
+html.dark .card-scroll {
+    scrollbar-color: #4A4A4A transparent;
+}
+html.dark .card-scroll::-webkit-scrollbar-thumb {
+    background: #4A4A4A;
+    background-clip: padding-box;
+}
+
+/* PDF kopyası ve yazdırmada kaydırma yok, tüm içerik görünür */
+.compact-export.card-scroll,
+.force-light.card-scroll {
+    max-height: none !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+}
+@media print {
+    .card-scroll {
+        max-height: none !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+    }
+}
+
+/* ==========================================================================
+   YAZDIRMA VE PDF ÖZEL STILLERI (@media print)
+   ========================================================================== */
+@media print {
+    /* Tüm genel arayüz elemanlarını gizle */
+    header,
+    footer,
+    #sidebar-controls,
+    #tab-navigation,
+    #presets-container,
+    #action-buttons,
+    #toast-container,
+    .no-print {
+        display: none !important;
+    }
+
+    body {
+        background-color: #FFFFFF !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        color: #000000 !important;
+        min-height: 0 !important;
+        display: block !important;
+    }
+
+    #app-container {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    #preview-section {
+        display: block !important;
+        width: 100% !important;
+        position: static !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    #app-container > .grid {
+        display: block !important;
+    }
+
+    #rule-card-export {
+        border: 1.5px solid #111827 !important;
+        box-shadow: none !important;
+        max-width: 100% !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
+        margin: 0 auto !important;
+        border-radius: 0 !important;
+    }
+
+    /* Yazdırmada arka plan renklerini koru */
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    .print-rule-badge {
+        border: 1px solid #D1D5DB !important;
+    }
+}
+
+@page {
+    size: A4 portrait;
+    margin: 8mm;
+}
+
+/* ==========================================================================
+   KOMPAKT DIŞA AKTARIM MODU (PDF & Yazdırma)
+   Kartı tek A4 sayfaya sığdırmak için boşlukları ve yazı boyutlarını küçültür.
+   ========================================================================== */
+.compact-export {
+    padding: 14px 18px !important;
+    border-radius: 0 !important;
+}
+
+.compact-export h2 {
+    font-size: 14px !important;
+    line-height: 1.2 !important;
+}
+
+.compact-export h5 {
+    font-size: 10.5px !important;
+    line-height: 1.25 !important;
+}
+
+.compact-export p {
+    font-size: 9.75px !important;
+    line-height: 1.35 !important;
+    margin-top: 1.5px !important;
+}
+
+.compact-export .py-2\.5 {
+    padding-top: 3.5px !important;
+    padding-bottom: 3.5px !important;
+}
+
+.compact-export .pb-4 {
+    padding-bottom: 6px !important;
+}
+
+.compact-export .mb-4 {
+    margin-bottom: 4px !important;
+}
+
+.compact-export .mt-6 {
+    margin-top: 8px !important;
+}
+
+.compact-export .pt-4 {
+    padding-top: 6px !important;
+}
+
+.compact-export .mt-3 {
+    margin-top: 4px !important;
+}
+
+/* İmza alanı: imza atılabilmesi için yükseklik bırak */
+.compact-export .grid-cols-4 > div {
+    padding-top: 18px !important;
+}
+
+/* ==========================================================================
+   KARANLIK MOD (html.dark)
+   Notion Dark esintili palet. ".force-light" içindeki alanlar (PDF / yazdırma
+   kopyası) her zaman açık temada kalır; çıktılar beyaz kâğıt görünümünü korur.
+   ========================================================================== */
+
+/* Tema butonu ikonları */
+#theme-toggle .icon-sun { display: none; }
+html.dark #theme-toggle .icon-sun { display: block; }
+html.dark #theme-toggle .icon-moon { display: none; }
+
+html.dark {
+    color-scheme: dark;
+}
+
+html.dark body {
+    background-color: #191919 !important;
+    color: #E6E6E6 !important;
+}
+
+/* Yumuşak tema geçişi */
+body, header, footer, input, button,
+.rule-option-card, #rule-card-export,
+[class*="bg-white"], [class*="bg-gray-"] {
+    transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+.force-light, .force-light * {
+    transition: none !important;
+}
+
+/* --- Yüzeyler --- */
+html.dark .bg-white:not(.force-light, .force-light *),
+html.dark #rule-card-export:not(.force-light) {
+    background-color: #202020 !important;
+}
+html.dark .bg-white\/80:not(.force-light *) {
+    background-color: rgba(25, 25, 25, 0.8) !important;
+}
+html.dark .bg-gray-50:not(.force-light *) {
+    background-color: #262626 !important;
+}
+html.dark .bg-gray-100:not(.force-light *) {
+    background-color: #2C2C2C !important;
+}
+html.dark .bg-gray-200\/80:not(.force-light *) {
+    background-color: #2A2A2A !important;
+}
+html.dark .bg-gray-900:not(.force-light *) {
+    background-color: #F1F1F1 !important;
+    color: #111111 !important;
+}
+html.dark .bg-gray-900:not(.force-light *):hover {
+    background-color: #FFFFFF !important;
+}
+html.dark .bg-black:not(.force-light *) {
+    background-color: #F1F1F1 !important;
+    color: #111111 !important;
+}
+
+/* --- Kenarlıklar --- */
+html.dark .border-gray-100:not(.force-light *) { border-color: #2A2A2A !important; }
+html.dark .border-gray-200:not(.force-light, .force-light *) { border-color: #333333 !important; }
+html.dark .border-gray-300:not(.force-light *) { border-color: #404040 !important; }
+html.dark #rule-card-export:not(.force-light) { border-color: #333333 !important; box-shadow: none !important; }
+html.dark .hover\:border-gray-300:not(.force-light *):hover { border-color: #4A4A4A !important; }
+
+/* --- Metinler --- */
+html.dark .text-gray-900:not(.force-light *) { color: #EDEDED !important; }
+html.dark .text-gray-800:not(.force-light *) { color: #DCDCDC !important; }
+html.dark .text-gray-700:not(.force-light *) { color: #C4C4C4 !important; }
+html.dark .text-gray-600:not(.force-light *) { color: #A8A8A8 !important; }
+html.dark .text-gray-500:not(.force-light *) { color: #8E8E8E !important; }
+html.dark .text-gray-400:not(.force-light *) { color: #707070 !important; }
+html.dark .hover\:text-gray-900:not(.force-light *):hover { color: #FFFFFF !important; }
+
+/* --- Mavi vurgu rozetleri --- */
+html.dark .bg-blue-50:not(.force-light *) { background-color: rgba(59, 130, 246, 0.14) !important; }
+html.dark .text-blue-600:not(.force-light *) { color: #60A5FA !important; }
+html.dark .text-blue-700:not(.force-light *) { color: #93C5FD !important; }
+html.dark .text-blue-900:not(.force-light *) { color: #BFDBFE !important; }
+html.dark .border-blue-200:not(.force-light *) { border-color: rgba(96, 165, 250, 0.35) !important; }
+
+/* --- Form alanları --- */
+html.dark input:not(.force-light *) {
+    background-color: #262626 !important;
+    border-color: #363636 !important;
+    color: #EDEDED !important;
+}
+html.dark input:not(.force-light *):focus {
+    background-color: #2C2C2C !important;
+}
+html.dark input::placeholder {
+    color: #6B6B6B;
+}
+
+/* --- Sekmeler --- */
+html.dark .tab-btn.active {
+    background-color: #3A3A3A !important;
+    color: #F5F5F5 !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+html.dark .tab-btn:not(.active) { color: #8E8E8E; }
+html.dark .tab-btn:not(.active):hover { color: #D4D4D4; }
+
+/* --- Sihirbaz seçenek kartları --- */
+html.dark #wizard-questions-list .rule-option-card:hover {
+    border-color: #3B82F6 !important;
+}
+html.dark .rule-option-card.selected {
+    background-color: rgba(59, 130, 246, 0.10) !important;
+    border-color: #3B82F6 !important;
+    box-shadow: 0 0 0 1.5px #3B82F6;
+}
+html.dark .rule-option-card .radio-circle {
+    border-color: #555555;
+}
+html.dark .rule-option-card.selected .radio-circle {
+    border-color: #3B82F6;
+    background-color: #3B82F6;
+}
+
+/* --- Gölgeleri karanlıkta yumuşat --- */
+html.dark .shadow-sm:not(.force-light *),
+html.dark .shadow-md:not(.force-light *),
+html.dark .hover\:shadow-md:not(.force-light *):hover {
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* --- Kaydırma çubuğu --- */
+html.dark ::-webkit-scrollbar-thumb { background: #3A3A3A; }
+html.dark ::-webkit-scrollbar-thumb:hover { background: #4A4A4A; }
+
+/* --- Yazdırma her zaman açık temada --- */
+@media print {
+    html.dark body { background-color: #FFFFFF !important; color: #000000 !important; }
+}
+

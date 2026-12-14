@@ -7,6 +7,8 @@
 [![TailwindCSS](https://img.shields.io/badge/TailwindCSS-06B6D4?logo=tailwindcss&logoColor=white)](#)
 [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)](#)
 
+🔗 **Canlı demo:** [dogru101.vercel.app](https://dogru101.vercel.app)
+
 **Doğru 101**, kahvehanelerde, arkadaş ortamlarında veya turnuvalarda Okey 101 oynarken yaşanan *"Öyle kural mı olur?"*, *"Bizim mahallede böyle oynanmıyor"* tartışmalarına son vermek için tasarlanmış minimalist bir web uygulamasıdır. 
 
 Masa kurulmadan önce kuralları belirleyin, canlı **Masa Anayasası** belgenizi oluşturun, tek tıkla **A4 PDF** olarak indirin ya da yazdırıp masanın ortasına koyun!
